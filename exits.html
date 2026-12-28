@@ -29,7 +29,7 @@ h1{margin:0;font-size:23px;letter-spacing:.2px}
 h2{margin:0 0 4px;font-size:15px;color:var(--head)}h3{margin:12px 0 3px;font-size:13px;color:var(--head)}h4{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--mute);font-weight:700;margin:12px 0 2px}
 p{margin:6px 0;max-width:105ch}li{max-width:105ch;margin:3px 0}ul{padding-left:18px;margin:6px 0}
 .meta,.m{color:var(--mute);font-size:12.5px}.meta{margin:0 0 8px}
-nav{display:flex;gap:2px 16px;flex-wrap:wrap;font-size:12.5px;font-weight:600;margin:12px 2px 0}nav a{padding:4px 0}
+nav{display:flex;gap:0 16px;flex-wrap:wrap;font-size:12px;font-weight:600;margin:9px 2px -6px}nav a{padding:4px 0;color:#cfe0f5}.key button{border:1px solid var(--rule);border-radius:20px;background:none;padding:4px 11px;font-size:12px}.key button:hover{border-color:var(--mute)}.key button[aria-pressed=false]{opacity:.5;text-decoration:line-through;border-style:dashed}.key>span{padding:5px 0}.act{font-size:12.5px;font-weight:600;color:var(--gd)}.act .tst{margin-left:6px}
 button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gb);outline-offset:2px}
 .gA{background:var(--ga)}.gB{background:var(--gb)}.gC{background:var(--gc)}.gD{background:var(--gd)}.gF{background:var(--gf)}.gN{background:var(--gn)}
@@ -87,7 +87,7 @@ tr.det{display:none}tr.det.open{display:table-row}tr.det>td{background:var(--pan
 footer{color:var(--mute);font-size:12px;padding:16px 0 38px;text-align:center}
 @media(max-width:940px){.stage{grid-template-columns:minmax(0,1fr)}.side{max-height:none}.dg{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){.wrap{padding:0 10px}h1{font-size:20px}.xlink{margin-left:0;padding:8px 11px}.tiles{grid-template-columns:1fr 1fr}.kpi{grid-template-columns:1fr 1fr;gap:8px 14px}
-.ctl select,.ctl input,.lim input{font-size:16px!important;height:44px!important}.bt{height:44px}.sg button,.tst{min-height:44px}.ctl label{flex:1 1 130px}.lim label{flex:0 0 auto}
+.ctl select,.ctl input,.lim input{font-size:16px!important;height:44px!important}.bt{height:44px}.sg button,.tst{min-height:44px}.key button{min-height:40px;padding:4px 12px}nav a{padding:9px 0}.ctl label{flex:1 1 130px}.lim label{flex:0 0 auto}
 .r{grid-template-columns:104px 1fr 42px 28px;gap:6px;font-size:12px;height:34px}.tr .b{top:10px}.tr .w{top:15.5px}.gr{inset:0 82px 0 110px}.ax{margin:2px 82px 0 110px}.ax i:nth-child(2),.ax i:nth-child(4){display:none}
 .hid{display:none}.sb{display:block}td,th{padding-left:4px;padding-right:4px}th{font-size:10px}td{font-size:12.5px}td button{padding-left:15px;text-indent:-15px;overflow-wrap:anywhere}td button::before{width:15px!important;font-size:9px}.sb{padding-left:15px}.g{padding:2px 7px}th button{white-space:normal;letter-spacing:.2px;min-height:40px}tr.det>td{padding:12px}td button{min-height:28px}}
 @page{size:letter;margin:16mm 14mm}
@@ -98,21 +98,28 @@ body{background:#fff;font-size:10pt}*{-webkit-print-color-adjust:exact;print-col
 th{position:static}thead{display:table-row-group}.tiles .pc{display:none}td button{padding:0;text-indent:0}tr.det{display:table-row}tr.det>td{background:#fff}.dg{grid-template-columns:1fr 1.2fr 1.3fr;gap:4px 14px}.hid{display:table-cell}.sb{display:none}td{font-size:9pt;padding:5px 7px}.src li,dl,.dg .m{font-size:8pt}
 tr,.tiles button,.kpi,.r,.f,.set{break-inside:avoid}h2,h3,h4,tbody.co tr:first-child{break-after:avoid}td button::before{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style></head><body><header><div class="wrap">
+#charts{font-size:21px;line-height:1.25;margin:2px 0 10px}#cap{margin:8px 0 0}@media(max-width:760px){#charts{font-size:18px}.hstats,nav,#view{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hstats>*,nav a,#view button{flex:none}.hstats{margin-top:9px}nav{margin-bottom:-12px}.xlink{padding:7px 9px;font-size:11.5px}.hrow{gap:7px}.key{gap:4px 6px}.key button{padding:4px 9px}}</style></head><body><header><div class="wrap">
 <div class="hrow"><h1>Surgical Robot Company Exits</h1><a class="xlink" href="https://dmeglan.github.io/surgical-robot-companies-dashboard/" target="_blank" rel="noopener">Surgical Robotics Watch &#8599;</a><a class="xlink" href="https://dmeglan.github.io/surgical-robot-companies-dashboard/deck.pdf#page=69" target="_blank" rel="noopener">Slides 69 to 73 (PDF) &#8599;</a><a class="xlink" href="https://linkedin.com/in/dmeglan" target="_blank" rel="noopener" aria-label="Dwight Meglan on LinkedIn"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg><span>Dwight Meglan</span></a></div>
 <div class="sub">Price paid compared with money raised, with a grade for each exit and a source for each figure. Companion to the <a href="https://dmeglan.github.io/surgical-robot-companies-dashboard/" target="_blank" rel="noopener">Surgical Robotics Watch</a>. Select any company for full detail. Data of 27 December 2026.</div>
 <div class="hstats"><span class="chip"><b>63</b> companies</span><span class="chip"><b>56</b> acquisitions</span><span class="chip"><b>30</b> graded exits</span><span class="chip"><b>21</b> sales with a price ratio</span><span class="chip"><b>9</b> closed or assets only</span></div>
+<nav aria-label="Sections"><a href="#findings">Findings</a><a href="#explore">Filters and settings</a><a href="#list">Company list and sources</a><a href="#change">How grades change</a><a href="#method">Method</a><a href="#check">Checks</a><a href="#limits">Limits</a><a href="#more">Deck and dashboard</a></nav>
 </div></header>
 <div class="wrap"><main>
-<div class="panel"><h2>Main findings</h2><ul>
+<div class="panel"><h2 id="charts" aria-live="polite">Charts</h2>
+<div class="sg vw" id="view" role="group" aria-label="Select a chart"></div>
+<div class="stage"><div><div class="key" id="key"></div><div id="plot"></div><p class="meta" id="cap"></p><p class="m" id="plotnote"></p><p class="act" id="act" hidden><span id="acts"></span> <button class="tst" type="button" id="reset2">Reset all</button></p></div><aside class="side" id="side" aria-label="Selected company"></aside></div>
+<div class="ponly" id="ponly"></div>
+
+</div>
+<div class="panel"><h2 id="findings">Main findings</h2><ul>
 <li><b>30 exits have enough data for a grade.</b> 21 were sold at a known price. 9 closed or sold only their assets.</li>
 <li><b>Of the 21 sales, 13 were for more than the money raised, and 8 were for less.</b> The median sale was 3.1 times the money raised, after inflation.</li>
 <li><b>The 13 exits with grade F raised about $2.7 billion.</b> The other 17 raised about $2.0 billion.</li>
 <li><b>The median company age at sale was 11 years.</b> This uses the 48 acquisitions with a known age.</li>
 </ul></div>
-<nav aria-label="Sections"><a href="#explore">Explore</a><a href="#charts">Charts</a><a href="#list">Company list and sources</a><a href="#change">How grades change</a><a href="#method">Method</a><a href="#check">Checks</a><a href="#limits">Limits</a><a href="#more">Deck and dashboard</a></nav>
 
-<div class="panel"><h2 id="explore">Explore the exits</h2>
+
+<div class="panel"><h2 id="explore">Filters and settings</h2>
 <p class="meta">63 companies: 56 acquisitions, and 7 that closed or sold only their assets. Each control changes the charts, the totals and the list. Select a grade to show or hide it.</p>
 <div class="bar" id="bar" aria-hidden="true"></div>
 <div class="tiles" id="tiles" role="group" aria-label="Show or hide grades"></div>
@@ -130,12 +137,6 @@ tr,.tiles button,.kpi,.r,.f,.set{break-inside:avoid}h2,h3,h4,tbody.co tr:first-c
 <details><summary>Change the grade limits</summary><div class="lim" id="lim"><label class="m">A from<br><input id="lA" type="number" step="0.5" min="0"></label><label class="m">B from<br><input id="lB" type="number" step="0.25" min="0"></label><label class="m">C from<br><input id="lC" type="number" step="0.25" min="0"></label><label class="m">D from<br><input id="lD" type="number" step="0.05" min="0"></label></div><p class="m" id="limerr" role="status"></p></details>
 <p id="delta" role="status"></p></div>
 <div class="kpi" id="kpi" aria-live="polite"></div>
-
-</div>
-<div class="panel"><h2 id="charts">Charts</h2>
-<div class="sg vw" id="view" role="group" aria-label="Select a chart"></div>
-<div class="stage"><div><p class="meta" id="cap"></p><div class="key" id="key"></div><div id="plot"></div><p class="m" id="plotnote"></p></div><aside class="side" id="side" aria-label="Selected company"></aside></div>
-<div class="ponly" id="ponly"></div>
 
 </div>
 <div class="panel lp"><div class="tp"><h2 id="list">Company list and sources</h2>
@@ -208,7 +209,7 @@ tr,.tiles button,.kpi,.r,.f,.set{break-inside:avoid}h2,h3,h4,tbody.co tr:first-c
 <script>{
 const D=JSON.parse(document.getElementById('data').textContent),R=D.recs,CPI=D.cpi,$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const DEF=()=>({q:'',buyer:'',out:'',y0:1997,y1:2026,off:[],money:'r',infl:1,cond:0,lim:[5,2.5,1,.25],view:'pr',bs:'x',sort:'y',dir:1,sel:'Auris Health',open:[]});
+const DEF=()=>({q:'',buyer:'',out:'',y0:1997,y1:2026,off:[],money:'r',infl:1,cond:0,lim:[5,2.5,1,.25],view:'pr',bs:'x',sort:'y',dir:-1,sel:'Auris Health',open:[]});
 let S=DEF();
 const GR=['A','B','C','D','F','N'],DL=[5,2.5,1,.25];
 const grade=(x,L)=>x>=L[0]?'A':x>=L[1]?'B':x>=L[2]?'C':x>=L[3]?'D':'F';
@@ -293,7 +294,7 @@ function side(){const d=R.find(d=>d.n===S.sel),c=d.c,L=order().filter(pass),i=L.
  $('side').innerHTML=`<div class="pn"><button class="bt" type="button" data-s="-1"${L.length?'':' disabled'}>Previous</button><button class="bt" type="button" data-s="1"${L.length?'':' disabled'}>Next</button></div><h3>${esc(d.n)}</h3><p class="m" style="margin:4px 0">${headl(d)}${i<0?'<br>Not in the current selection':''}</p>${c.g==='N'?'':`<p style="margin:8px 0;display:flex;gap:10px;align-items:center"><span class="g g${c.g}">${c.g}</span>${c.x!=null?`<span class="big">${xf(c.x)}</span>`:''}${c.g!==d.b0.g?`<span class="m">Report: ${d.b0.g}, ${xf(d.b0.x)}</span>`:''}</p>`}${parts(d).join('')}`}
 
 const COL=[['y','Year',d=>d.y,''],['n','Company',d=>d.n.toLowerCase(),''],['b','Buyer',d=>(d.b||'zz').toLowerCase(),'hid'],['age','Age',d=>d.age??null,'n hid'],['r','Raised',d=>d.c.r,'n'],['p','Price',d=>d.c.p,'n'],['p26','Price, 2026 $',d=>d.c.p26,'n hid'],['x','Ratio',d=>d.c.x,'n'],['g','Grade',d=>GR.indexOf(d.c.g)*1e4-(d.c.x||0),'']];
-function order(){const f=COL.find(c=>c[0]===S.sort)[2];return[...R].sort((a,b)=>{const p=f(a),q=f(b);if(p==null||q==null)return(p==null)-(q==null);return(p<q?-1:p>q?1:0)*S.dir||a.y-b.y||(a.n<b.n?-1:1)})}
+function order(){const f=COL.find(c=>c[0]===S.sort)[2];return[...R].sort((a,b)=>{const p=f(a),q=f(b);if(p==null||q==null)return(p==null)-(q==null);return(p<q?-1:p>q?1:0)*S.dir||b.y-a.y||(a.n<b.n?-1:1)})}
 const nr=d=>d.asset&&d.r==null?'n/a':d.c.r==null?'UD':(/~/.test(d.rt||'')&&S.money==='r'?'~':'')+raw(d.c.r);
 const np=d=>d.c.p==null?'UD':(d.px?'~':'')+raw(d.c.p);
 function table(){
@@ -302,8 +303,10 @@ function table(){
  $('tb').insertAdjacentHTML('beforeend',L.map(d=>{const c=d.c,o=S.open.includes(d.n);return`<tbody class="co"><tr class="rw"><td>${d.y}</td><td><button type="button" data-o="${esc(d.n)}" aria-expanded="${o}">${esc(d.n)}</button><span class="sb">${esc(d.b||'Closed')}</span></td><td class="hid">${esc(d.b||'Closed')}</td><td class="n hid">${d.age!=null?(d.agex?'~':'')+d.age:d.asset?'n/a':'UD'}</td><td class="n">${nr(d)}</td><td class="n">${np(d)}</td><td class="n hid">${m26(c.p26)}</td><td class="n">${c.x==null?'':`<b>${xf(c.x)}</b>`}</td><td>${c.g==='N'?'':`<span class="g g${c.g}">${c.g}</span>`}</td></tr><tr class="det${o?' open':''}"><td colspan="9"><div class="dg">${parts(d).map(h=>`<div>${h}</div>`).join('')}</div></td></tr></tbody>`}).join('')||'<tbody><tr><td colspan="9">No company matches these filters. Select Reset all to start again.</td></tr></tbody>');
  $('cnt').textContent=`${L.length} of 63 companies`;$('all').textContent=L.length&&L.every(d=>S.open.includes(d.n))?'Close all sources':'Open all sources'}
 
-function plot(){const w=$('plot').clientWidth||700;$('plot').innerHTML=(S.view==='rk'?bars(1):scatter(S.view,w,Math.round(Math.max(400,Math.min(560,w*.72))),1))+'<div id="tip" hidden></div>';$('cap').textContent=VIEWS[S.view].c();
- $('key').innerHTML=S.view==='rk'?'':[['A','Grade A'],['B','B'],['C','C'],['D','D'],['F','F'],...['ag','py','ry'].includes(S.view)?[['N','No grade']]:[],...['ag','ry'].includes(S.view)?[['F sq','Closed or insolvent']]:[]].map(([g,t])=>`<span><i class="g${g}"></i>${t}</span>`).join('')}
+function head(){const F=R.filter(pass),X=F.filter(d=>d.c.x!=null),A=F.filter(d=>d.age!=null),Q=F.filter(d=>d.c.p26!=null),M=F.filter(d=>d.c.r!=null),v=S.view,n=v==='ag'?A.length:v==='py'?Q.length:v==='ry'?M.length:X.length,pl=(k,a,b)=>k===1?a:b;
+ $('charts').textContent=!n?'No company in this selection has the data for this chart':v==='ag'?`The median company age at sale is ${med(A.map(d=>d.age))} years`:v==='py'?`${Q.filter(d=>d.c.p26>1000).length} of ${n} published prices are above $1 billion`:v==='ry'?`${n} ${pl(n,'company','companies')} raised ${usd(M.reduce((s,d)=>s+d.c.r,0))}, before inflation adjustment`:`${X.filter(d=>d.c.x>1).length} of ${n} ${pl(n,'sale was','sales were')} for more than the money raised`}
+function plot(){head();const w=$('plot').clientWidth||700;$('plot').innerHTML=(S.view==='rk'?bars(1):scatter(S.view,w,Math.round(Math.max(400,Math.min(560,w*.72))),1))+'<div id="tip" hidden></div>';$('cap').textContent=VIEWS[S.view].c();
+ $('key').innerHTML=[['A','Grade A'],['B','B'],['C','C'],['D','D'],['F','F'],...['ag','py','ry'].includes(S.view)?[['N','No grade']]:[],...['ag','ry'].includes(S.view)?[['F sq','Closed or insolvent']]:[]].map(([g,t])=>g.length>1?`<span><i class="g${g}"></i>${t}</span>`:`<button type="button" data-g="${g}" aria-pressed="${!S.off.includes(g)}" title="Show or hide"><i class="g${g}"></i>${t}</button>`).join('')}
 function draw(){
  for(const d of R)d.c=calc(d,S);
  const F=R.filter(pass),X=F.filter(d=>d.c.x!=null),cnt=R.filter(passX),L=S.lim;
@@ -317,6 +320,7 @@ function draw(){
  $('view').innerHTML=Object.entries(VIEWS).map(([k,v])=>`<button type="button" data-v="${k}" aria-pressed="${k===S.view}">${v.t}</button>`).join('');
  for(const i of['q','buyer','out','y0','y1'])if($(i).value!=S[i])$(i).value=S[i];
  ['lA','lB','lC','lD'].forEach((i,k)=>{if(document.activeElement!==$(i))$(i).value=S.lim[k]});
+ const fl=S.off.length||S.q||S.buyer||S.out||S.y0>1997||S.y1<2026;$('act').hidden=!fl&&!custom();$('acts').textContent=(fl?`Filtered: ${F.length} of 63 companies.`:'')+(custom()?(fl?' ':'')+'The ratio settings are not those of the report.':'');
  plot();side();table();
  $('ponly').innerHTML=Object.entries(VIEWS).map(([k,v])=>`<section><h3>${v.t}</h3><p class="meta">${v.c()}</p>${k==='rk'?bars(0):scatter(k,700,400,0)}</section>`).join('')}
 // keep keyboard focus when a control is redrawn
@@ -327,8 +331,8 @@ $('buyer').innerHTML='<option value="">All buyers</option>'+Object.entries(B).so
 $('y0').innerHTML=$('y1').innerHTML=[...new Set(R.map(d=>d.y))].map(y=>`<option>${y}</option>`).join('');
 $('q').oninput=e=>{S.q=e.target.value;draw()};for(const i of['buyer','out'])$(i).onchange=e=>{S[i]=e.target.value;draw()};
 $('y0').onchange=e=>{S.y0=+e.target.value;if(S.y1<S.y0)S.y1=S.y0;draw()};$('y1').onchange=e=>{S.y1=+e.target.value;if(S.y0>S.y1)S.y0=S.y1;draw()};
-$('reset').onclick=()=>{const v=S.view;S=DEF();S.view=v;$('limerr').textContent='';draw()};
-$('tiles').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;re(()=>S.off=S.off.includes(g)?S.off.filter(x=>x!==g):[...S.off,g],`[data-g=${g}]`)};
+$('reset').onclick=$('reset2').onclick=()=>{const v=S.view;S=DEF();S.view=v;$('limerr').textContent='';draw()};
+for(const box of['tiles','key'])$(box).onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;re(()=>S.off=S.off.includes(g)?S.off.filter(x=>x!==g):[...S.off,g],`#${box} [data-g=${g}]`)};
 for(const i of['money','infl','cond'])$(i).onclick=e=>{const v=e.target.dataset.v;if(v==null)return;S[i]=i==='money'?v:+v;draw()};
 $('lim').oninput=()=>{const L=['lA','lB','lC','lD'].map(i=>parseFloat($(i).value)),ok=L.every(v=>v>0)&&L[0]>L[1]&&L[1]>L[2]&&L[2]>L[3];$('limerr').textContent=ok?'':'Each limit must be above zero and higher than the next one. The last valid limits are in use.';if(ok){S.lim=L;draw()}};
 $('view').onclick=e=>{const v=e.target.dataset.v;if(v)re(()=>S.view=v,`#view [data-v=${v}]`)};
@@ -340,11 +344,11 @@ $('plot').onpointermove=e=>{const t=$('tip');if(!t)return;const p=near(e);$('plo
 $('plot').onpointerleave=()=>{const t=$('tip');if(t)t.hidden=true};
 $('plot').onclick=e=>{const b=e.target.closest('[data-n]');if(b){const n=b.dataset.n;pick(n);[...$('plot').querySelectorAll('[data-n]')].find(x=>x.dataset.n===n)?.focus({preventScroll:true});return}const p=near(e);if(p)pick(p.d.n)};
 $('side').onclick=e=>{const s=e.target.dataset.s;if(!s)return;const L=order().filter(pass),i=L.findIndex(d=>d.n===S.sel);pick(L[i<0?0:(i+ +s+L.length)%L.length].n);$('side').querySelector(`[data-s="${s}"]`).focus({preventScroll:true})};
-$('tb').onclick=e=>{if(e.target.closest('a'))return;const b=e.target.closest('button')||e.target.closest('tr.rw')?.querySelector('[data-o]');if(!b)return;if(b.dataset.k){const k=b.dataset.k;if(S.sort===k)S.dir*=-1;else{S.sort=k;S.dir=['n','b','g','y'].includes(k)?1:-1}table();$('hd').querySelector(`[data-k=${k}]`).focus({preventScroll:true});return}
+$('tb').onclick=e=>{if(e.target.closest('a'))return;const b=e.target.closest('button')||e.target.closest('tr.rw')?.querySelector('[data-o]');if(!b)return;if(b.dataset.k){const k=b.dataset.k;if(S.sort===k)S.dir*=-1;else{S.sort=k;S.dir=['n','b','g'].includes(k)?1:-1}table();$('hd').querySelector(`[data-k=${k}]`).focus({preventScroll:true});return}
  const n=b.dataset.o,o=!S.open.includes(n);S.open=o?[...S.open,n]:S.open.filter(x=>x!==n);b.setAttribute('aria-expanded',o);b.closest('tbody').querySelector('.det').classList.toggle('open',o);if(o)pick(n)};
 $('all').onclick=()=>{const L=R.filter(pass).map(d=>d.n);S.open=L.every(n=>S.open.includes(n))?[]:L;table()};
 $('copy').onclick=async()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',t=[['Year','Company','Buyer','Age','Raised US$M','Price US$M','Price 2026 US$M','Ratio','Grade'],...order().filter(pass).map(d=>[d.y,d.n,d.b||'Closed',d.age,d.c.r,d.c.p,d.c.p26?.toFixed(1),d.c.x?.toFixed(2),d.c.g==='N'?'':d.c.g])].map(r=>r.map(q).join(',')).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Copy was blocked'}setTimeout(()=>$('copy').textContent='Copy list as CSV',2000)};
-for(const b of document.querySelectorAll('.tst'))b.onclick=()=>{const t=b.dataset.t;S=DEF();if(t==='inf')S.infl=0;else S.money=t;S.view='rk';S.sel=b.dataset.c;draw();$('explore').scrollIntoView()};
+for(const b of document.querySelectorAll('.tst[data-t]'))b.onclick=()=>{const t=b.dataset.t;S=DEF();if(t==='inf')S.infl=0;else S.money=t;S.view='rk';S.sel=b.dataset.c;draw();$('charts').scrollIntoView()};
 let lw=0;const ro=new ResizeObserver(()=>{const w=$('plot').clientWidth;if(w&&w!==lw){lw=w;plot()}});
 const start=d=>{if(d&&d.lim)S={...DEF(),...d};draw();ro.observe($('plot'));window.claude?.hot?.snapshot?.(()=>S)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
