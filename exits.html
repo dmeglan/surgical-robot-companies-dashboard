@@ -8,6 +8,7 @@
 <meta property="og:image" content="https://dmeglan.github.io/surgical-robot-companies-dashboard/exits-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Scatter chart of price and money raised for 21 surgical robot company sales">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark"><meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--navy:#1F3A5F;--navy2:#2c5282;--ink:#1a2230;--mute:#5b6678;--rule:#e3e9f1;--ground:#f5f8fc;--bg:#fff;--panel:#f7faff;--th:#eef3f9;--thh:#e2ebf5;--head:#1F3A5F;--link:#2c5282;--act:#1F3A5F;--field:#e6f6ee;--ga:#157f55;--ta:#e6f6ee;--gb:#2563eb;--tb:#e8f0fe;--gc:#5b6678;--tc:#eef1f5;--gd:#a0650f;--td:#fdf3e0;--gf:#c0392b;--tf:#fde8e8;--gn:#8a95a6;--tn:#eef1f5;--gt:#fff;--wh:#1a2230;color-scheme:light}
@@ -57,11 +58,11 @@ summary{cursor:pointer;padding:6px 0;font-size:12.5px;font-weight:600;color:var(
 .kpi div{font-size:12px;color:var(--mute);line-height:1.35}.kpi b{display:block;font-weight:800;font-size:19px;color:var(--head);font-variant-numeric:tabular-nums}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start;margin-top:10px}
 #plot{position:relative}#plot svg,.ponly svg{display:block;width:100%;height:auto}
-svg text{font-size:12px;fill:var(--mute)}svg .lb{fill:var(--ink)}svg .lb,svg .hl{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}svg .gl{stroke:var(--rule)}svg .ln{stroke:var(--mute);stroke-dasharray:5 4}svg .one{stroke:var(--head);stroke-width:2}
+svg text{font-size:12px;fill:var(--mute)}svg .lb{fill:var(--ink)}svg .gl{stroke:var(--mute);stroke-opacity:.25}svg .ln{stroke:var(--mute);stroke-dasharray:5 4}svg .one{stroke:var(--head);stroke-width:2}
 svg .A{fill:var(--ga)}svg .B{fill:var(--gb)}svg .C{fill:var(--gc)}svg .D{fill:var(--gd)}svg .F{fill:var(--gf)}svg .N{fill:var(--gn)}
 svg .dot{stroke:var(--bg);stroke-width:1}svg .out{opacity:.15}svg .sel{stroke:var(--ink);stroke-width:3}
 #tip{position:absolute;pointer-events:none;background:#16293f;color:#fff;border:1px solid rgba(255,255,255,.2);padding:7px 10px;border-radius:8px;font-size:12px;line-height:1.4;max-width:240px;z-index:3}
-.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin:8px 0}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.key i.sq{border-radius:0;transform:rotate(45deg) scale(.8)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin:8px 0}.key svg{width:10px;height:10px;margin-right:5px}
 .r{display:grid;grid-template-columns:150px 1fr 48px 30px;gap:10px;align-items:center;height:28px;font-size:12.5px;width:100%;border:0;background:none;padding:0;color:inherit;text-align:left}
 button.r:hover,.r.on{background:var(--panel)}.r.on .nm{font-weight:700;color:var(--head)}
 .nm{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
@@ -241,6 +242,7 @@ const VIEWS={
  py:{t:'Price by year',c:()=>'All acquisitions with a published price, in 2026 US dollars. Log scale. Gray dots have no grade.',x:d=>d.y,y:d=>d.c.p26,ly:1,yt:'Price, US$ millions of 2026'},
  ry:{t:'Money raised by year',c:()=>`Money raised, by year of sale or closure, ${S.infl?'in 2026 US dollars':'as paid'}. Log scale. Diamonds are companies that closed or were insolvent.`+(S.infl?' Where the midpoint year is not known, the year of exit is used.':''),x:d=>d.y,y:d=>d.c.ra,ly:1,yt:'Money raised, US$ millions'}};
 const tk=v=>v>=1000?v/1000+'B':v+'';
+const dot=g=>`<svg viewBox="0 0 10 10" aria-hidden="true">${g==='F sq'?'<rect class="F" x="1.5" y="1.5" width="7" height="7" transform="rotate(45 5 5)"/>':`<circle class="${g}" cx="5" cy="5" r="5"/>`}</svg>`;
 let pts=[];
 function scatter(k,W,H,live){
  const V=VIEWS[k],m={l:46,r:16,t:26,b:44},X=d=>V.x(d),Y=d=>V.y(d),el=R.filter(d=>X(d)!=null&&Y(d)!=null);
@@ -249,11 +251,11 @@ function scatter(k,W,H,live){
  if(k==='xy')S.lim.forEach(l=>{if(l>0){dy[0]=Math.min(dy[0],Math.log10(l*.8));dy[1]=Math.max(dy[1],Math.log10(l*1.3))}});
  const sx=v=>m.l+((V.lx?Math.log10(v):v)-dx[0])/(dx[1]-dx[0])*(W-m.l-m.r),sy=v=>H-m.b-((V.ly?Math.log10(v):v)-dy[0])/(dy[1]-dy[0])*(H-m.t-m.b);
  const ticks=(log,d,yr)=>log?[.01,.1,1,10,100,1000,10000].filter(v=>Math.log10(v)>=d[0]&&Math.log10(v)<=d[1]):yr?(W<480?[2000,2010,2020]:[2000,2005,2010,2015,2020,2025]):[0,5,10,15,20];
- let s='',box=[];const id='c'+k+(live?'l':'p');
+ let s='',box=[],holes=[];const id='c'+k+(live?'l':'p');
  for(const v of ticks(V.ly,dy))s+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${m.l-7}" y="${sy(v)+4}" text-anchor="end">${k==='xy'?v+'x':tk(v)}</text>`;
  for(const v of ticks(V.lx,dx,!V.lx))s+=`<line class="gl" x1="${sx(v)}" x2="${sx(v)}" y1="${m.t}" y2="${H-m.b}"/><text x="${sx(v)}" y="${H-m.b+18}" text-anchor="middle">${V.lx?tk(v):v}</text>`;
  s+=`<text x="0" y="13">${V.yt}</text><text x="${W-m.r}" y="${H-5}" text-anchor="end">${V.xt||'Year of sale or closure'}</text><clipPath id="${id}"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/></clipPath>`;
- const put=(x,y,w,h=15)=>{const b=[x,y-h/2,x+w,y+h/2];if(b[0]<m.l||b[2]>W-2||b[1]<m.t-4||b[3]>H-m.b||box.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]))return 0;box.push(b);return 1};
+ const put=(x,y,w,h=15)=>{const b=[x,y-h/2,x+w,y+h/2];if(b[0]<m.l||b[2]>W-2||b[1]<m.t-4||b[3]>H-m.b||box.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]))return 0;box.push(b);holes.push(b);return 1};
  // dots: radius, then spread points that share a position
  const vis=el.filter(pass),P=el.map(d=>({d,x:sx(X(d)),y:sy(Y(d)),in:pass(d),r:V.size?(d.c.p26?Math.max(4.5,Math.sqrt(d.c.p26/4469)*26*Math.min(1,W/640)):4):6}));
  const seen={};for(const p of P.filter(p=>p.in)){const q=Math.round(p.x/5)+'_'+Math.round(p.y/5),i=seen[q]=(seen[q]??-1)+1;if(i)p.x+=(i%2?1:-1)*Math.ceil(i/2)*9}
@@ -270,6 +272,7 @@ function scatter(k,W,H,live){
  if(k==='pr')for(const l of lims){for(let t=.985;t>.5;t-=.03){const x=m.l+(W-m.l-m.r)*t-34,vx=10**(dx[0]+(x+16-m.l)/(W-m.l-m.r)*(dx[1]-dx[0])),y=sy(vx*l)-13;if(put(x,y,34)){s+=`<text class="hl" x="${x}" y="${y+4}">${l}x</text>`;break}}}
  if(k==='xy')for(const l of lims)if(put(m.l+4,sy(l)-9,40))s+=`<text class="hl" x="${m.l+5}" y="${sy(l)-5}">${l}x</text>`;
  if(live){pts=P.filter(p=>p.in);const inAll=R.filter(pass).length;$('plotnote').textContent=`${pts.length} of the ${inAll} selected companies have the data for this chart. Hold the pointer over a dot, or select it.`}
+ const ls=[];s=s.replace(/<line [^>]*>/g,l=>{ls.push(l);return''});s=`<clipPath id="${id}h"><path clip-rule="evenodd" d="M0 0H${W}V${H}H0Z${holes.map(b=>`M${b[0]-2} ${b[1]}H${b[2]}V${b[3]}H${b[0]-2}Z`).join('')}"/></clipPath><g clip-path="url(#${id}h)">${ls.join('')}</g>`+s;
  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(V.t)}: ${P.filter(p=>p.in).length} companies. The list below has the same data.">${s}</svg>`}
 const short=d=>d.n.replace(/ (Technologies|Medical|Health|Robotics|Surgical|Surg\.)$/,'').replace(/ \(.*| \/ .*/,'');
 const lp=v=>Math.max(0,Math.min(100,(Math.log(v)-Math.log(.05))/(Math.log(20)-Math.log(.05))*100));
@@ -329,7 +332,7 @@ function table(){
 function head(){const F=R.filter(pass),X=F.filter(d=>d.c.x!=null),A=F.filter(d=>d.age!=null),Q=F.filter(d=>d.c.p26!=null),M=F.filter(d=>d.c.r!=null),v=S.view,n=v==='ag'?A.length:v==='py'?Q.length:v==='ry'?M.length:X.length,pl=(k,a,b)=>k===1?a:b;
  $('charts').textContent=!n?'No company in this selection has the data for this chart':v==='ag'?`The median company age at sale is ${med(A.map(d=>d.age))} years`:v==='py'?`${Q.filter(d=>d.c.p26>1000).length} of ${n} published prices are above $1 billion`:v==='ry'?`${n} ${pl(n,'company','companies')} raised ${usd(M.reduce((s,d)=>s+d.c.r,0))}, before inflation adjustment`:`${X.filter(d=>d.c.x>1).length} of ${n} ${pl(n,'sale was','sales were')} for more than the money raised`}
 function plot(){head();const w=$('plot').clientWidth||700;$('plot').innerHTML=(S.view==='rk'?bars(1):scatter(S.view,w,Math.round(Math.max(400,Math.min(560,w*.72))),1))+'<div id="tip" hidden></div>';$('cap').textContent=VIEWS[S.view].c();
- $('key').innerHTML=[['A','Grade A'],['B','B'],['C','C'],['D','D'],['F','F'],...['ag','py','ry'].includes(S.view)?[['N','No grade']]:[],...['ag','ry'].includes(S.view)?[['F sq','Closed or insolvent']]:[]].map(([g,t])=>g.length>1?`<span><i class="g${g}"></i>${t}</span>`:`<button type="button" data-g="${g}" aria-pressed="${!S.off.includes(g)}" title="Show or hide"><i class="g${g}"></i>${t}</button>`).join('')}
+ $('key').innerHTML=[['A','Grade A'],['B','B'],['C','C'],['D','D'],['F','F'],...['ag','py','ry'].includes(S.view)?[['N','No grade']]:[],...['ag','ry'].includes(S.view)?[['F sq','Closed or insolvent']]:[]].map(([g,t])=>g.length>1?`<span>${dot(g)}${t}</span>`:`<button type="button" data-g="${g}" aria-pressed="${!S.off.includes(g)}" title="Show or hide">${dot(g)}${t}</button>`).join('')}
 function draw(){
  for(const d of R)d.c=calc(d,S);
  const F=R.filter(pass),X=F.filter(d=>d.c.x!=null),cnt=R.filter(passX),L=S.lim;
